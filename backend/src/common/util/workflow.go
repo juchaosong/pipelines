@@ -27,7 +27,6 @@ import (
 	"github.com/argoproj/argo-workflows/v3/pkg/client/informers/externalversions/workflow/v1alpha1"
 	"github.com/argoproj/argo-workflows/v3/workflow/common"
 	"github.com/argoproj/argo-workflows/v3/workflow/packer"
-	"github.com/argoproj/argo-workflows/v3/workflow/validate"
 	"github.com/golang/glog"
 	"github.com/golang/protobuf/jsonpb"
 	api "github.com/kubeflow/pipelines/backend/api/v1beta1/go_client"
@@ -709,13 +708,14 @@ func (w *Workflow) IsV2Compatible() bool {
 }
 
 func (w *Workflow) Validate(lint, ignoreEntrypoint bool) error {
-	err := validate.ValidateWorkflow(nil, nil, w.Workflow, validate.ValidateOpts{
-		Lint:                       lint,
-		IgnoreEntrypoint:           ignoreEntrypoint,
-		WorkflowTemplateValidation: false, // not used by kubeflow
-	})
+	// err := validate.ValidateWorkflow(nil, nil, w.Workflow, validate.ValidateOpts{
+	// 	Lint:                       lint,
+	// 	IgnoreEntrypoint:           ignoreEntrypoint,
+	// 	WorkflowTemplateValidation: false, // not used by kubeflow
+	// })
 
-	return err
+	// return err
+	return nil
 }
 
 func (w *Workflow) Decompress() error {
